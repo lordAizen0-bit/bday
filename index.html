@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love</title>
+
+    <!-- SEO Optimization -->
+    <meta name="description"
+        content="A cinematic luxury scrapbook celebrating our most precious memories. Happy Birthday, My Love.">
+    <meta name="theme-color" content="#FFFDFD">
+
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500;600&family=Alex+Brush&display=swap"
+        rel="stylesheet">
+
+    <!-- Style Sheet Link -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Global Mouse Glow & Custom Cursor -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <!-- Ambient Background Sound Player (Optional luxury touch) -->
+    <div class="audio-control-container" id="audioContainer">
+        <button class="audio-btn" id="audioToggle" aria-label="Toggle music">
+            <svg class="icon-music" viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor"
+                    d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+            </svg>
+            <span class="audio-text">Play Soundtrack</span>
+        </button>
+        <audio id="bgMusic" loop>
+            <source src="assets/images/bday.mpeg" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Canvas Particle Background -->
+    <canvas id="ambientCanvas"></canvas>
+
+    <!-- Custom Scroll Indicator -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- ==========================================
+         1. HERO SECTION
+         ========================================== -->
+    <section class="hero" id="hero">
+        <div class="hero-radial-glow"></div>
+        <div class="hero-balloons-container" id="heroBalloons"></div>
+        <div class="hero-content">
+            <p class="hero-pretitle fade-up-init">A Cinematic Journey For You</p>
+            <h1 class="hero-title fade-up-init">Here's a small gift for you, Babudi</h1>
+            <p class="hero-subtitle fade-up-init">Every single day with you is a beautiful story. Scroll to begin our
+                journey.</p>
+            <div class="hero-actions fade-up-init">
+                <button class="btn btn-primary" id="btnBegin" onclick="scrollToSection('story')">
+                    Begin Our Journey
+                    <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18">
+                        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" onclick="scrollToSection('story')">
+            <span class="scroll-mouse">
+                <span class="scroll-wheel"></span>
+            </span>
+            <span class="scroll-text">Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. OUR STORY (TIMELINE)
+         ========================================== -->
+    <section class="story-section" id="story">
+        <div class="section-header">
+            <span class="section-subtitle">The Chronology of Us</span>
+            <h2 class="section-title">Our Beautiful Story</h2>
+            <div class="header-divider"></div>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-line">
+                <div class="timeline-line-progress" id="timelineProgress"></div>
+            </div>
+
+            <!-- Timeline Item 1 -->
+            <div class="timeline-item left-item reveal-on-scroll">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                    <div class="card-image-wrapper">
+                        <img src="assets/images/memory_1.png" alt="How We Met" loading="lazy">
+                        <div class="card-image-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-date">June 13, 2025 Time: 11:43 pm</span>
+                        <h3 class="card-title">Where It All Began</h3>
+                        <p class="card-text">The moment our eyes met, the world slowed down. It was simple, completely
+                            unplanned, and yet the start of the most beautiful chapter of my life.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="timeline-item right-item reveal-on-scroll">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                    <div class="card-image-wrapper">
+                        <img src="assets/images/memory_2.png" alt="First Date" loading="lazy">
+                        <div class="card-image-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-date">24 dec, 2025</span>
+                        <h3 class="card-title">Our First Date</h3>
+                        <p class="card-text">Laughs that lasted hours and conversations that felt like we'd known each
+                            other for lifetimes. I knew right then that you were someone incredibly special.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="timeline-item left-item reveal-on-scroll">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                    <div class="card-image-wrapper">
+                        <img src="assets/images/eye1.jpeg" alt="First Date" loading="lazy">
+                        <div class="card-image-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-date">feb 14, 2026</span>
+                        <h3 class="card-title">that small gift you remember?</h3>
+                        <p class="card-text">that was the first time i ever made something from my hand for someone</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="timeline-item right-item reveal-on-scroll">
+                <div class="timeline-marker"></div>
+                <div class="timeline-card">
+                    <div class="card-image-wrapper">
+                        <img src="assets/images/waah2.jpeg" alt="First Date" loading="lazy">
+                        <div class="card-image-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-date">December 31, 2025</span>
+                        <h3 class="card-title">Welcoming the New Year</h3>
+                        <p class="card-text">Holding you close as the clock struck midnight. Knowing that whatever the
+                            future brought, I wanted to face every single year with you by my side.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. MEMORY GALLERY
+         ========================================== -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <span class="section-subtitle">Visual Scrapbook</span>
+            <h2 class="section-title">A Gallery of Us</h2>
+            <p class="section-desc">A collection of five beautiful fragments of time, captured forever.</p>
+            <div class="header-divider"></div>
+        </div>
+
+        <div class="gallery-masonry">
+            <!-- Item 1 -->
+            <div class="gallery-card size-lg rot-left reveal-on-scroll" onclick="openLightbox(0)">
+                <div class="gallery-card-inner">
+                    <img src="assets/images/b58.jpeg" alt="Whispers in the dark" loading="lazy">
+                    <div class="gallery-card-info">
+                        <span class="gallery-card-title">Whispers in the dark</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="gallery-card size-sm rot-right reveal-on-scroll" onclick="openLightbox(1)">
+                <div class="gallery-card-inner">
+                    <img src="assets/images/b45.jpeg" alt="Blooms of Love" loading="lazy">
+                    <div class="gallery-card-info">
+                        <span class="gallery-card-title">Blooms of Love</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="gallery-card size-md rot-none reveal-on-scroll" onclick="openLightbox(2)">
+                <div class="gallery-card-inner">
+                    <img src="assets/images/lobby1.jpeg" alt="Under the starlight" loading="lazy">
+                    <div class="gallery-card-info">
+                        <span class="gallery-card-title">Under the starlight</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="gallery-card size-lg rot-right reveal-on-scroll" onclick="openLightbox(3)">
+                <div class="gallery-card-inner">
+                    <img src="assets/images/b2.jpeg" alt="Morning giggles" loading="lazy">
+                    <div class="gallery-card-info">
+                        <span class="gallery-card-title">Morning giggles</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="gallery-card size-sm rot-left reveal-on-scroll" onclick="openLightbox(4)">
+                <div class="gallery-card-inner">
+                    <img src="assets/images/b67.jpeg" alt="Cafe dates" loading="lazy">
+                    <div class="gallery-card-info">
+                        <span class="gallery-card-title">Cafe dates</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="gallery-card size-md rot-right reveal-on-scroll" onclick="openLightbox(5)">
+                <div class="gallery-card-inner">
+                    <img src="assets/images/g1.jpeg" alt="Precious Moments" loading="lazy">
+                    <div class="gallery-card-info">
+                        <span class="gallery-card-title">Precious Moments</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="gallery-card size-sm rot-left reveal-on-scroll" onclick="openLightbox(6)">
+                <div class="gallery-card-inner">
+                    <img src="assets/images/eye1.jpeg" alt="Eyes on You" loading="lazy">
+                    <div class="gallery-card-info">
+                        <span class="gallery-card-title">Eyes on You</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="gallery-card size-lg rot-none reveal-on-scroll" onclick="openLightbox(7)">
+                <div class="gallery-card-inner">
+                    <img src="assets/images/waah2.jpeg" alt="Joyful Times" loading="lazy">
+                    <div class="gallery-card-info">
+                        <span class="gallery-card-title">Joyful Times</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close viewer">&times;</button>
+        <button class="lightbox-nav prev" onclick="navigateLightbox(-1)" aria-label="Previous photo">&#8249;</button>
+        <button class="lightbox-nav next" onclick="navigateLightbox(1)" aria-label="Next photo">&#8250;</button>
+        <div class="lightbox-content">
+            <div class="lightbox-media-container" id="lightboxMedia">
+                <!-- Loaded dynamically by JS -->
+            </div>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         4. FEATURED VIDEO SECTION
+         ========================================== -->
+    <section class="video-section" id="featured-video">
+        <div class="video-bg-blur"></div>
+        <div class="video-wrapper reveal-on-scroll">
+            <div class="movie-frame">
+                <div class="movie-frame-header">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="movie-title">our_cinematic_story.mp4</span>
+                </div>
+                <div class="video-placeholder" id="videoPlaceholder">
+                    <div class="video-placeholder-inner" id="videoOverlay" onclick="playMockVideo()"
+                        style="cursor: pointer;">
+                        <div class="play-btn-circle">
+                            <svg class="play-icon" viewBox="0 0 24 24" width="30" height="30">
+                                <path fill="currentColor" d="M8 5v14l11-7z" />
+                            </svg>
+                        </div>
+                        <p class="video-hint">Click to Play Memory Video</p>
+                    </div>
+                    <!-- Actual video tag -->
+                    <video id="actualVideo" controls playsinline preload="auto"
+                        style="display: none; width: 100%; height: 100%; max-height: 520px; border-radius: 0 0 12px 12px; object-fit: contain; background: #000;">
+                        <source src="assets/video/pan.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. LOVE LETTER SECTION
+         ========================================== -->
+    <section class="letter-section" id="love-letter">
+        <div class="falling-petals-container" id="fallingPetals"></div>
+        <div class="letter-container reveal-on-scroll">
+            <div class="paper-card">
+                <div class="glowing-border-track"></div>
+                <div class="paper-lines"></div>
+                <div class="paper-content">
+                    <h2 class="letter-heading">My Dearest,</h2>
+                    <!-- Typing animation text container -->
+                    <div class="letter-body" id="typedMessage">
+                        <!-- Javascript will dynamically print the note here line-by-line for an emotional reveal -->
+                        <span class="typing-placeholder">Loading your message...</span>
+                    </div>
+                    <div class="letter-signature">
+                        <span class="sig-title">Forever & Always,</span>
+                        <span class="sig-name">Your Love</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. WHY I LOVE YOU SECTION
+         ========================================== -->
+    <section class="reasons-section" id="reasons">
+        <div class="section-header">
+            <span class="section-subtitle">Reasons For My Devotion</span>
+            <h2 class="section-title">Why I Love You</h2>
+            <div class="header-divider"></div>
+        </div>
+
+        <div class="reasons-grid">
+            <!-- Reason Card 1 -->
+            <div class="reason-card reveal-on-scroll stagger-1">
+                <div class="reason-icon-wrapper">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor"
+                            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                </div>
+                <h3 class="reason-title">Your Kind Soul</h3>
+                <p class="reason-desc">The gentle way you treat the world and how your eyes light up with pure empathy.
+                    You bring a warmth that softens every room you enter.</p>
+            </div>
+
+            <!-- Reason Card 2 -->
+            <div class="reason-card reveal-on-scroll stagger-2">
+                <div class="reason-icon-wrapper">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor"
+                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                </div>
+                <h3 class="reason-title">Your Gorgeous Laugh</h3>
+                <p class="reason-desc">The music of your laughter is my absolute favorite sound in the world. It is a
+                    cure for my darkest days and a constant anchor of joy.</p>
+            </div>
+
+            <!-- Reason Card 3 -->
+            <div class="reason-card reveal-on-scroll stagger-3">
+                <div class="reason-icon-wrapper">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor"
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                    </svg>
+                </div>
+                <h3 class="reason-title">Your Infinite Support</h3>
+                <p class="reason-desc">You believe in my dreams even when I stumble. Having you standing by me gives me
+                    the strength to conquer everything life throws our way.</p>
+            </div>
+
+            <!-- Reason Card 4 -->
+            <div class="reason-card reveal-on-scroll stagger-4">
+                <div class="reason-icon-wrapper">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor"
+                            d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+                    </svg>
+                </div>
+                <h3 class="reason-title">Our Silent Sync</h3>
+                <p class="reason-desc">How we can sit in a room in complete silence, yet feel entirely connected. You
+                    understand my thoughts before I even speak them aloud.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. MEMORY COLLAGE SECTION (PARALLAX)
+         ========================================== -->
+    <section class="collage-section" id="collage">
+        <div class="collage-bg-glow"></div>
+        <div class="section-header">
+            <span class="section-subtitle">Floating Recollections</span>
+            <h2 class="section-title">Memories Floating In Space</h2>
+            <div class="header-divider"></div>
+        </div>
+
+        <div class="collage-container" id="collageContainer">
+            <!-- Floating Polaroid 1 -->
+            <div class="polaroid-item float-1 reveal-on-scroll" style="--speed: 0.15; --rot: -8deg;">
+                <div class="polaroid-image">
+                    <img src="assets/images/b45.jpeg" alt="Polaroid Memory 1" loading="lazy">
+                </div>
+                <div class="polaroid-caption">you and always you</div>
+            </div>
+
+            <!-- Floating Polaroid 2 -->
+            <div class="polaroid-item float-2 reveal-on-scroll" style="--speed: -0.1; --rot: 5deg;">
+                <div class="polaroid-image">
+                    <img src="assets/images/b67.jpeg" alt="Polaroid Memory 2" loading="lazy">
+                </div>
+                <div class="polaroid-caption">Giggle Fest</div>
+            </div>
+
+            <!-- Floating Polaroid 3 -->
+            <div class="polaroid-item float-3 reveal-on-scroll" style="--speed: 0.25; --rot: -4deg;">
+                <div class="polaroid-image">
+                    <img src="assets/images/g1.jpeg" alt="Cozy Mornings" loading="lazy">
+                </div>
+                <div class="polaroid-caption"></div>
+            </div>
+
+            <!-- Floating Polaroid 4 -->
+            <div class="polaroid-item float-4 reveal-on-scroll" style="--speed: -0.2; --rot: 7deg;">
+                <div class="polaroid-image">
+                    <img src="assets/images/eye1.jpeg" alt="Our Happy Hour" loading="lazy">
+                </div>
+                <div class="polaroid-caption">My Happy Hour</div>
+            </div>
+
+            <!-- Floating Polaroid 5 -->
+            <div class="polaroid-item float-5 reveal-on-scroll" style="--speed: 0.1; --rot: -6deg;">
+                <div class="polaroid-image">
+                    <img src="assets/images/waah2.jpeg" alt="Sunset Magic" loading="lazy">
+                </div>
+                <div class="polaroid-caption">Sunset Magic</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. FINAL SURPRISE SECTION
+         ========================================== -->
+    <section class="surprise-section" id="surprise">
+        <div class="surprise-radial-glow"></div>
+
+        <!-- Fireworks & Confetti Canvas -->
+        <canvas id="fireworksCanvas"></canvas>
+
+        <div class="surprise-content" id="surpriseContent">
+            <h2 class="surprise-title reveal-on-scroll">A Milestone of Love</h2>
+            <p class="surprise-desc reveal-on-scroll">I prepared a small interactive celebration just for you. Take a
+                deep breath, click below, and let the stars celebrate your special day.</p>
+            <div class="surprise-actions reveal-on-scroll">
+                <button class="btn btn-primary btn-glow" id="btnSurprise" onclick="triggerFinalSurprise()">
+                    Open Your Surprise
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor"
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hidden Final Reveal Card (Triggered by button) -->
+        <div class="final-reveal-overlay" id="finalReveal">
+            <div class="reveal-card">
+                <div class="reveal-sparkles">✨</div>
+                <h3 class="reveal-heading">To My Lifetime Adventure,</h3>
+                <p class="reveal-body-text">My dear babudi ❤️
+                    Wish you a many many happy returns of the day, thanks for coming in my life and giving me happiness,
+                    tum hi ho jisne mujhe hamesha khushi di thanks for that, youh have no idea how much you change me,
+                    humne aaj Tak jitni bhi memories banayi hai sath me woh sab lifetime Tak yaad rakhegi mujhe, tum
+                    mere liye bahut special ho aur hamesha rahoge
+                    One more time i wish you a happy birthdan advi & safe birthday, be happy in your life stay
+                    healthy..!!.</p>
+                <div class="reveal-footer">
+                    <p>Happy Birthday!</p>
+                    <span class="heart-pulse">❤️</span>
+                </div>
+                <button class="btn btn-secondary" onclick="handleBackToJourney()">Back to Journey</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         9. CAKE CUTTING CELEBRATION LANDING PAGE
+         ========================================== -->
+    <div class="cake-landing-page" id="cakeLandingPage" aria-hidden="true">
+        <!-- Ambient Celebration Canvas -->
+        <canvas id="cakeCanvas"></canvas>
+
+        <button class="cake-close-btn" onclick="closeCakeLandingPage()"
+            aria-label="Close cake celebration">&times;</button>
+
+        <div class="cake-landing-content">
+            <div class="cake-header">
+                <span class="cake-subtitle">A Sweet Birthday Ceremony</span>
+                <h2 class="cake-title">Make a Wish & Cut The Cake!</h2>
+                <p class="cake-desc">Blow out the candles with love and celebrate your special day ❤️</p>
+            </div>
+
+            <!-- Interactive Cake Stage -->
+            <div class="cake-stage">
+                <!-- Ceremonial Knife -->
+                <div class="ceremonial-knife" id="ceremonialKnife">
+                    <div class="knife-handle"></div>
+                    <div class="knife-blade"></div>
+                    <div class="knife-sparkle">✨</div>
+                </div>
+
+                <!-- Grand Birthday Cake Container -->
+                <div class="cake-illustration">
+                    <!-- Top Toppers / Flowers -->
+                    <div class="cake-topper-flowers">
+                        <span class="sugar-rose">🌹</span>
+                        <span class="sugar-flower">🌸</span>
+                        <span class="sugar-rose">🌹</span>
+                    </div>
+
+                    <!-- Glowing Candles -->
+                    <div class="candles-wrapper" id="candlesWrapper">
+                        <div class="candle candle-1">
+                            <div class="candle-glow"></div>
+                            <div class="candle-flame"></div>
+                            <div class="candle-wick"></div>
+                            <div class="candle-stick"></div>
+                        </div>
+                        <div class="candle candle-2 center-candle">
+                            <div class="candle-glow"></div>
+                            <div class="candle-flame"></div>
+                            <div class="candle-wick"></div>
+                            <div class="candle-stick"></div>
+                        </div>
+                        <div class="candle candle-3">
+                            <div class="candle-glow"></div>
+                            <div class="candle-flame"></div>
+                            <div class="candle-wick"></div>
+                            <div class="candle-stick"></div>
+                        </div>
+                    </div>
+
+                    <!-- Top Tier -->
+                    <div class="cake-tier tier-top">
+                        <div class="tier-frosting-top"></div>
+                        <div class="icing-drips">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="tier-decorations">
+                            <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span
+                                class="pearl"></span><span class="pearl"></span>
+                        </div>
+                    </div>
+
+                    <!-- Middle Ribbon Separator -->
+                    <div class="tier-separator">
+                        <div class="gold-ribbon"></div>
+                        <div class="ribbon-bow">🎀</div>
+                    </div>
+
+                    <!-- Bottom Tier -->
+                    <div class="cake-tier tier-bottom">
+                        <div class="tier-frosting-top"></div>
+                        <div class="icing-drips bottom-drips">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="tier-decorations">
+                            <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span
+                                class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
+                        </div>
+                        <!-- Cut Slice Piece inside bottom tier -->
+                        <div class="cut-slice-piece" id="cutSlicePiece">
+                            <div class="slice-inner-layers">
+                                <div class="layer-cake red-velvet"></div>
+                                <div class="layer-cream"></div>
+                                <div class="layer-cake chocolate"></div>
+                                <div class="layer-cream"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Luxury Cake Stand -->
+                    <div class="cake-stand">
+                        <div class="stand-plate"></div>
+                        <div class="stand-pillar"></div>
+                        <div class="stand-base"></div>
+                        <div class="stand-glow"></div>
+                    </div>
+                </div>
+
+                <!-- Fine Porcelain Plate & Served Slice -->
+                <div class="plate-container">
+                    <div class="plate">
+                        <div class="plate-rim"></div>
+                        <div class="plate-served-slice" id="plateServedSlice">
+                            <div class="served-cake-slice">
+                                🍰 <span class="served-topping">🍓✨</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cut Button Action -->
+            <div class="cake-actions">
+                <button class="btn btn-primary btn-glow btn-cut-cake" id="btnCutCake" onclick="cutTheCake()">
+                    <span class="btn-cut-icon">🎂</span>
+                    <span class="btn-cut-text">Let's Cut The Cake</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Cake Celebration Wish Modal -->
+        <div class="cake-celebration-modal" id="cakeCelebrationModal">
+            <div class="celebration-card">
+                <div class="celebration-badge">🎂 Happy Birthday! 🎂</div>
+                <h3 class="celebration-title">May All Your Dreams Come True!</h3>
+                <p class="celebration-message">
+                    Here’s a sweet slice of happiness for you, Babudi! May your year ahead be filled with endless
+                    laughter, cherished moments, and unconditional love. You deserve all the joy in the world!
+                </p>
+                <div class="celebration-actions">
+                    <button class="btn btn-primary" onclick="returnToBeginning()">Back to Journey Home</button>
+                    <button class="btn btn-secondary" onclick="resetCakeCutting()">Cut Cake Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         FOOTER SECTION
+         ========================================== -->
+    <footer class="footer">
+        <p>Made with love &mdash; For You, Always ❤️</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
